@@ -274,7 +274,7 @@ document.querySelectorAll('.card').forEach(el=>{
  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
 
 // ---- お知らせ / ご意見 (Cloudflare Workers + D1) ----
-const API='https://sirius-tool-api.YOUR-SUBDOMAIN.workers.dev'; // ← デプロイしたWorkerのURLに書き換える
+const API='https://sirius-tool-api.studix-app.workers.dev'; // ← デプロイしたWorkerのURLに書き換える
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fd=ts=>{const d=new Date(ts);return isNaN(d)?'':`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`};
 let ann=[],fbs=[],pass='',authed=false,listEl=null;

@@ -319,7 +319,7 @@ function renderAdmin(){dlg.replaceChildren();listEl=null;
  const f=el('form','af wide'),ti=el('input','fld'),bo=el('textarea','fld'),pb=el('button','btn','投稿する'),m=el('div','am');
  ti.placeholder='タイトル';ti.maxLength=80;ti.setAttribute('aria-label','タイトル');bo.placeholder='本文';bo.maxLength=1000;bo.setAttribute('aria-label','本文');pb.type='submit';f.append(ti,bo,pb,m);
  f.onsubmit=async e=>{e.preventDefault();if(!ti.value.trim())return;
-  try{await api('/api/admin/announcements','POST',{title:ti.value.trim(),body:bo.value.trim()});ti.value=bo.value='';m.textContent='投稿しました。';refresh()}
+  try{await api('/api/admin/announcements','POST',{title:ti.value.trim(),body:bo.value.trim()},true);ti.value=bo.value='';m.textContent='投稿しました。';refresh()}
   catch(err){m.textContent='投稿できませんでした。'}};
  listEl=el('div');dlg.append(f,el('h3','as','投稿済みのお知らせ'),listEl);renderLists()}
 $('#lg').onclick=()=>{authed=false;pass='';renderAdmin();dlg.showModal()};
